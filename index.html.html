@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vworld Tours & Travels | Vadodara | Explore the World</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A0E27;
+  --navy-light: #141836;
+  --navy-mid: #1E2448;
+  --gold: #F5B942;
+  --gold-light: #FFCD6B;
+  --gold-dark: #C9922A;
+  --teal: #00C9B1;
+  --teal-dark: #009B88;
+  --coral: #FF6B6B;
+  --pearl: #F8F6F0;
+  --white: #FFFFFF;
+  --gray-light: #F0EEE8;
+  --gray-mid: #8A8880;
+  --text-muted: #9A9890;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 72px;
+  background: rgba(10,14,39,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(245,185,66,0.15);
+  transition: all 0.3s ease;
+}
+nav.scrolled { background: rgba(10,14,39,0.98); height: 62px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-weight: 900; font-size: 20px; color: var(--navy);
+  letter-spacing: -1px;
+}
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px; color: var(--white); letter-spacing: 0.5px; }
+.logo-tagline { font-size: 9px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
+.nav-links { display: flex; gap: 8px; align-items: center; }
+.nav-links a {
+  color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px; font-weight: 500;
+  padding: 8px 16px; border-radius: 8px; transition: all 0.2s; letter-spacing: 0.3px;
+}
+.nav-links a:hover { color: var(--gold); background: rgba(245,185,66,0.08); }
+.nav-links a.active { color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--navy) !important; border-radius: 8px !important;
+  font-weight: 700 !important; padding: 10px 22px !important;
+  transition: all 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+#home {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0A0E27 0%, #141836 40%, #0D1F3C 70%, #0A1A2E 100%);
+}
+.hero-bg-pattern {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: radial-gradient(circle at 20% 50%, #F5B942 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, #00C9B1 1px, transparent 1px),
+    radial-gradient(circle at 50% 80%, #F5B942 1px, transparent 1px);
+  background-size: 80px 80px, 120px 120px, 60px 60px;
+}
+.hero-glow {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 900px; height: 900px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,201,177,0.05) 0%, rgba(245,185,66,0.03) 40%, transparent 70%);
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+@keyframes glow-pulse { 0%,100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; } }
+.hero-globe {
+  position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+  width: 600px; height: 600px; opacity: 0.12;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  animation: globe-spin 40s linear infinite;
+}
+.hero-globe::before {
+  content: ''; position: absolute; inset: 10px; border-radius: 50%;
+  border: 1px solid rgba(0,201,177,0.4);
+  animation: globe-spin 30s linear infinite reverse;
+}
+.hero-globe::after {
+  content: ''; position: absolute; inset: 20px; border-radius: 50%;
+  border: 1px solid rgba(245,185,66,0.3);
+  animation: globe-spin 20s linear infinite;
+}
+@keyframes globe-spin { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+.hero-content { position: relative; z-index: 2; max-width: 680px; padding: 0 5%; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(245,185,66,0.1); border: 1px solid rgba(245,185,66,0.3);
+  color: var(--gold); border-radius: 50px; padding: 8px 18px; font-size: 12px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 28px;
+  animation: fadeInUp 0.8s ease forwards;
+}
+.hero-badge-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.hero-title {
+  font-family: 'Playfair Display', serif; font-size: clamp(48px, 7vw, 88px);
+  font-weight: 900; line-height: 1.0; letter-spacing: -2px; margin-bottom: 12px;
+  animation: fadeInUp 0.8s ease 0.1s both;
+}
+.hero-title .highlight { color: var(--gold); font-style: italic; }
+.hero-title .teal { color: var(--teal); }
+.hero-subtitle {
+  font-family: 'Playfair Display', serif; font-size: clamp(16px, 2.5vw, 22px);
+  color: rgba(255,255,255,0.6); font-weight: 400; font-style: italic; margin-bottom: 32px;
+  animation: fadeInUp 0.8s ease 0.2s both; letter-spacing: 0.5px;
+}
+.hero-desc {
+  font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.8; max-width: 520px;
+  margin-bottom: 48px; animation: fadeInUp 0.8s ease 0.3s both;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.4s both; }
+.btn-primary {
+  background: var(--gold); color: var(--navy); padding: 16px 36px;
+  border-radius: 50px; font-weight: 700; font-size: 15px; text-decoration: none;
+  transition: all 0.3s; letter-spacing: 0.5px; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,185,66,0.4); }
+.btn-outline {
+  border: 1.5px solid rgba(255,255,255,0.3); color: var(--white); padding: 16px 36px;
+  border-radius: 50px; font-weight: 600; font-size: 15px; text-decoration: none;
+  transition: all 0.3s; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 64px;
+  animation: fadeInUp 0.8s ease 0.5s both;
+  padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+}
+.stat-item { text-align: center; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px; }
+
+/* floating cards */
+.floating-cards {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-40%);
+  display: flex; flex-direction: column; gap: 16px; z-index: 3;
+  animation: fadeInUp 1s ease 0.6s both;
+}
+.floating-card {
+  background: rgba(255,255,255,0.05); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+  padding: 16px 20px; min-width: 220px;
+  transition: transform 0.3s;
+}
+.floating-card:hover { transform: translateX(-5px); }
+.fc-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+.fc-dest { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--white); }
+.fc-contact-btn {
+  margin-top: 10px; padding: 8px 12px; border-radius: 50px; cursor: pointer;
+  background: rgba(245,185,66,0.1); border: 1.5px solid rgba(245,185,66,0.35);
+  color: var(--gold); font-size: 11px; font-weight: 600; text-align: center;
+  transition: all 0.25s; letter-spacing: 0.2px;
+}
+.fc-contact-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
+.fc-anim1 { animation: float1 5s ease-in-out infinite; }
+.fc-anim2 { animation: float2 6s ease-in-out 1s infinite; }
+.fc-anim3 { animation: float3 4.5s ease-in-out 0.5s infinite; }
+@keyframes float1 { 0%,100% { transform: translateX(-5px) translateY(0); } 50% { transform: translateX(0) translateY(-10px); } }
+@keyframes float2 { 0%,100% { transform: translateX(0) translateY(0); } 50% { transform: translateX(-8px) translateY(-8px); } }
+@keyframes float3 { 0%,100% { transform: translateX(-3px) translateY(0); } 50% { transform: translateX(5px) translateY(-12px); } }
+
+/* ─── SECTIONS ─── */
+section { padding: 100px 5%; }
+.section-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-bottom: 12px; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 52px); font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+.section-sub { font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.8; max-width: 560px; }
+
+/* ─── DESTINATIONS ─── */
+#destinations { background: var(--navy); }
+.dest-tabs { display: flex; gap: 8px; margin: 48px 0 36px; flex-wrap: wrap; }
+.dest-tab {
+  padding: 10px 24px; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer;
+  border: 1.5px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.6);
+  background: transparent; transition: all 0.3s; font-family: 'Inter', sans-serif;
+}
+.dest-tab.active, .dest-tab:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.dest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.dest-card {
+  background: var(--navy-light); border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07); cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s; position: relative;
+}
+.dest-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+.dest-img {
+  height: 200px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-light) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.dest-img-emoji { font-size: 72px; opacity: 0.8; transition: transform 0.5s; }
+.dest-card:hover .dest-img-emoji { transform: scale(1.1); }
+.dest-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,14,39,0.9) 0%, transparent 60%);
+}
+.dest-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--coral); color: var(--white); font-size: 10px; font-weight: 700;
+  padding: 4px 12px; border-radius: 50px; letter-spacing: 1px; text-transform: uppercase;
+}
+.dest-badge.hot { background: var(--teal); color: var(--navy); }
+.dest-body { padding: 20px; }
+.dest-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.dest-country { font-size: 12px; color: var(--teal); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+.dest-contact-btn {
+  margin-top: 12px; padding: 11px 16px; border-radius: 50px; cursor: pointer;
+  background: rgba(245,185,66,0.1); border: 1.5px solid rgba(245,185,66,0.35);
+  color: var(--gold); font-size: 13px; font-weight: 600; text-align: center;
+  transition: all 0.25s; letter-spacing: 0.3px;
+}
+.dest-contact-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
+
+/* ─── PACKAGES ─── */
+#packages { background: var(--navy-light); }
+.pkg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; margin-top: 48px; }
+.pkg-card {
+  background: var(--navy); border-radius: 24px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08); position: relative;
+  transition: transform 0.3s;
+}
+.pkg-card:hover { transform: translateY(-4px); }
+.pkg-card.featured { border-color: rgba(245,185,66,0.4); }
+.pkg-featured-badge {
+  position: absolute; top: 20px; left: 20px;
+  background: var(--gold); color: var(--navy);
+  font-size: 10px; font-weight: 700; padding: 5px 14px; border-radius: 50px; letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.pkg-banner {
+  height: 160px; display: flex; align-items: center; justify-content: center; font-size: 80px;
+  background: linear-gradient(135deg, #141836, #1E2448);
+  position: relative; overflow: hidden;
+}
+.pkg-banner::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,14,39,0.8) 0%, transparent 60%);
+}
+.pkg-body { padding: 24px; }
+.pkg-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.pkg-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 20px; }
+.pkg-includes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.pkg-tag {
+  font-size: 11px; padding: 5px 12px; border-radius: 50px;
+  background: rgba(0,201,177,0.1); color: var(--teal);
+  border: 1px solid rgba(0,201,177,0.2); font-weight: 500;
+}
+.pkg-footer { }
+
+/* ─── WHY US ─── */
+#why { background: var(--navy); }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; margin-top: 56px; }
+.why-card {
+  background: var(--navy-light); border-radius: 20px; padding: 32px 28px;
+  border: 1px solid rgba(255,255,255,0.07); transition: all 0.3s;
+}
+.why-card:hover { border-color: rgba(245,185,66,0.25); transform: translateY(-4px); }
+.why-icon { font-size: 40px; margin-bottom: 20px; }
+.why-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.why-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.8; }
+
+/* ─── ABOUT ─── */
+#about { background: var(--navy-light); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-visual {
+  position: relative;
+}
+.about-img-main {
+  background: linear-gradient(135deg, #1E2448, #141836);
+  border-radius: 24px; height: 480px;
+  display: flex; align-items: center; justify-content: center; font-size: 120px;
+  border: 1px solid rgba(255,255,255,0.07); position: relative; overflow: hidden;
+}
+.about-img-main::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--teal), var(--gold));
+}
+.about-float {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--navy); border-radius: 20px; padding: 24px;
+  border: 1px solid rgba(245,185,66,0.2);
+  min-width: 180px;
+}
+.about-float-num { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; color: var(--gold); line-height: 1; }
+.about-float-label { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px; }
+.about-content h2 { margin-bottom: 20px; }
+.about-content .section-sub { max-width: 100%; margin-bottom: 24px; }
+.about-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.about-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.6;
+}
+.about-list li::before {
+  content: '✦'; color: var(--gold); font-size: 12px; margin-top: 4px; flex-shrink: 0;
+}
+.about-contact-pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: rgba(0,201,177,0.1); border: 1px solid rgba(0,201,177,0.25);
+  border-radius: 50px; padding: 12px 24px; color: var(--teal); font-size: 14px;
+}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials { background: var(--navy); }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
+.testi-card {
+  background: var(--navy-light); border-radius: 20px; padding: 28px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.testi-stars { color: var(--gold); font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
+.testi-text { font-family: 'Playfair Display', serif; font-size: 16px; font-style: italic; color: rgba(255,255,255,0.8); line-height: 1.8; margin-bottom: 20px; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px; color: var(--navy);
+}
+.testi-name { font-weight: 600; font-size: 14px; }
+.testi-loc { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--navy-light); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contact-info { }
+.contact-item { display: flex; gap: 16px; margin-bottom: 32px; }
+.contact-icon {
+  width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+  background: rgba(245,185,66,0.1); border: 1px solid rgba(245,185,66,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.contact-item-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+.contact-item-val { font-size: 16px; color: var(--white); font-weight: 500; }
+.contact-form { background: var(--navy); border-radius: 24px; padding: 40px; border: 1px solid rgba(255,255,255,0.08); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 14px 18px; color: var(--white); font-size: 15px;
+  font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s;
+  appearance: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); }
+.form-group select option { background: var(--navy); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  width: 100%; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--navy); border: none; border-radius: 12px; padding: 16px;
+  font-weight: 700; font-size: 16px; cursor: pointer; font-family: 'Inter', sans-serif;
+  transition: all 0.3s; letter-spacing: 0.5px;
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(245,185,66,0.35); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #06081A; padding: 80px 5% 40px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.8; margin: 16px 0 24px; max-width: 280px; }
+.footer-social { display: flex; gap: 12px; }
+.social-btn {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+  text-decoration: none; transition: all 0.2s;
+}
+.social-btn:hover { background: rgba(245,185,66,0.15); border-color: rgba(245,185,66,0.3); }
+.footer-col h4 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 600; }
+.footer-col a { display: block; color: rgba(255,255,255,0.45); text-decoration: none; font-size: 14px; margin-bottom: 12px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.06); }
+.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+.footer-bottom span { color: var(--coral); }
+.gstin { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* ─── TICKER ─── */
+.ticker-wrap {
+  background: var(--gold); padding: 12px 0; overflow: hidden;
+  white-space: nowrap; position: relative;
+}
+.ticker-inner { display: inline-flex; animation: ticker 30s linear infinite; }
+.ticker-item { font-size: 13px; font-weight: 700; color: var(--navy); padding: 0 32px; text-transform: uppercase; letter-spacing: 2px; }
+.ticker-dot { color: var(--navy-mid); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ─── SCROLL FX ─── */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── MOBILE ─── */
+@media (max-width: 900px) {
+  .floating-cards { display: none; }
+  .hero-globe { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="logo">
+    <div class="logo-icon">VW</div>
+    <div class="logo-text">
+      <span class="logo-name">Vworld Tours</span>
+      <span class="logo-tagline">& Travels • Est. 2008</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#packages">Packages</a>
+    <a href="#why">Why Us</a>
+    <a href="#about">About</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="nav-cta">Plan My Trip</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-globe"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Vadodara's Premier Travel Company
+    </div>
+    <h1 class="hero-title">
+      Discover<br>
+      the <span class="highlight">World</span><br>
+      <span class="teal">Your Way</span>
+    </h1>
+    <p class="hero-subtitle">Journey beyond the horizon</p>
+    <p class="hero-desc">From the sacred ghats of Varanasi to the sun-drenched shores of the Maldives — Vworld Tours crafts journeys that become the stories you tell for a lifetime.</p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn-primary">Explore Destinations ›</a>
+      <a href="#contact" class="btn-outline">📞 Get Free Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Happy Travelers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Destinations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="floating-cards">
+    <div class="floating-card fc-anim1">
+      <div class="fc-label">🏔️ Adventure Pick</div>
+      <div class="fc-dest">Manali Getaway</div>
+      <div class="fc-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">📩 Contact Us for Customized Package</div>
+    </div>
+    <div class="floating-card fc-anim2">
+      <div class="fc-label">🌊 Beach Escape</div>
+      <div class="fc-dest">Maldives Luxury</div>
+      <div class="fc-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">📩 Contact Us for Customized Package</div>
+    </div>
+    <div class="floating-card fc-anim3">
+      <div class="fc-label">🏯 Heritage Tour</div>
+      <div class="fc-dest">Rajasthan Royal</div>
+      <div class="fc-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">📩 Contact Us for Customized Package</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">✦ Goa Beach Tour</span><span class="ticker-item">✦ Dubai City Break</span><span class="ticker-item">✦ Kerala Backwaters</span><span class="ticker-item">✦ Bali Adventure</span><span class="ticker-item">✦ Rajasthan Heritage</span><span class="ticker-item">✦ Manali Snowfall</span><span class="ticker-item">✦ Singapore & Malaysia</span><span class="ticker-item">✦ Paris Romantic</span><span class="ticker-item">✦ Ladakh Expedition</span><span class="ticker-item">✦ Thailand Explorer</span>
+    <span class="ticker-item">✦ Goa Beach Tour</span><span class="ticker-item">✦ Dubai City Break</span><span class="ticker-item">✦ Kerala Backwaters</span><span class="ticker-item">✦ Bali Adventure</span><span class="ticker-item">✦ Rajasthan Heritage</span><span class="ticker-item">✦ Manali Snowfall</span><span class="ticker-item">✦ Singapore & Malaysia</span><span class="ticker-item">✦ Paris Romantic</span><span class="ticker-item">✦ Ladakh Expedition</span><span class="ticker-item">✦ Thailand Explorer</span>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="reveal">
+    <div class="section-label">Explore the Globe</div>
+    <h2 class="section-title">Top Destinations</h2>
+    <p class="section-sub">Hand-picked locations across India and the world — each with curated experiences, expert guides, and memories that last forever.</p>
+  </div>
+  <div class="dest-tabs">
+    <button class="dest-tab active" onclick="filterDest('all', this)">All Destinations</button>
+    <button class="dest-tab" onclick="filterDest('india', this)">India</button>
+    <button class="dest-tab" onclick="filterDest('asia', this)">Asia</button>
+    <button class="dest-tab" onclick="filterDest('europe', this)">Europe</button>
+    <button class="dest-tab" onclick="filterDest('adventure', this)">Adventure</button>
+    <button class="dest-tab" onclick="filterDest('beach', this)">Beaches</button>
+  </div>
+  <div class="dest-grid" id="destGrid">
+    <!-- India -->
+    <div class="dest-card reveal" data-cat="india beach">
+      <div class="dest-img"><span class="dest-img-emoji">🏖️</span><div class="dest-img-overlay"></div><span class="dest-badge hot">Hot</span></div>
+      <div class="dest-body">
+        <div class="dest-name">Goa</div>
+        <div class="dest-country">🇮🇳 India • Beaches</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="india adventure">
+      <div class="dest-img"><span class="dest-img-emoji">🏔️</span><div class="dest-img-overlay"></div></div>
+      <div class="dest-body">
+        <div class="dest-name">Manali</div>
+        <div class="dest-country">🇮🇳 India • Mountains</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="india">
+      <div class="dest-img"><span class="dest-img-emoji">🛕</span><div class="dest-img-overlay"></div><span class="dest-badge">Heritage</span></div>
+      <div class="dest-body">
+        <div class="dest-name">Rajasthan</div>
+        <div class="dest-country">🇮🇳 India • Heritage</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="india beach">
+      <div class="dest-img"><span class="dest-img-emoji">🌿</span><div class="dest-img-overlay"></div><span class="dest-badge hot">Hot</span></div>
+      <div class="dest-body">
+        <div class="dest-name">Kerala</div>
+        <div class="dest-country">🇮🇳 India • Backwaters</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="india adventure">
+      <div class="dest-img"><span class="dest-img-emoji">🏔️</span><div class="dest-img-overlay"></div></div>
+      <div class="dest-body">
+        <div class="dest-name">Leh-Ladakh</div>
+        <div class="dest-country">🇮🇳 India • Adventure</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="india">
+      <div class="dest-img"><span class="dest-img-emoji">🕌</span><div class="dest-img-overlay"></div></div>
+      <div class="dest-body">
+        <div class="dest-name">Varanasi</div>
+        <div class="dest-country">🇮🇳 India • Spiritual</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <!-- Asia -->
+    <div class="dest-card reveal" data-cat="asia beach">
+      <div class="dest-img"><span class="dest-img-emoji">🌴</span><div class="dest-img-overlay"></div><span class="dest-badge hot">Top Pick</span></div>
+      <div class="dest-body">
+        <div class="dest-name">Bali</div>
+        <div class="dest-country">🇮🇩 Indonesia • Asia</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="asia">
+      <div class="dest-img"><span class="dest-img-emoji">🏙️</span><div class="dest-img-overlay"></div></div>
+      <div class="dest-body">
+        <div class="dest-name">Dubai</div>
+        <div class="dest-country">🇦🇪 UAE • Asia</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="asia beach">
+      <div class="dest-img"><span class="dest-img-emoji">🌊</span><div class="dest-img-overlay"></div><span class="dest-badge">Luxury</span></div>
+      <div class="dest-body">
+        <div class="dest-name">Maldives</div>
+        <div class="dest-country">🇲🇻 Maldives • Beach</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="asia">
+      <div class="dest-img"><span class="dest-img-emoji">🎪</span><div class="dest-img-overlay"></div></div>
+      <div class="dest-body">
+        <div class="dest-name">Singapore</div>
+        <div class="dest-country">🇸🇬 Singapore • Asia</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="asia beach adventure">
+      <div class="dest-img"><span class="dest-img-emoji">🌺</span><div class="dest-img-overlay"></div></div>
+      <div class="dest-body">
+        <div class="dest-name">Thailand</div>
+        <div class="dest-country">🇹🇭 Thailand • Asia</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <!-- Europe -->
+    <div class="dest-card reveal" data-cat="europe">
+      <div class="dest-img"><span class="dest-img-emoji">🗼</span><div class="dest-img-overlay"></div><span class="dest-badge">Romantic</span></div>
+      <div class="dest-body">
+        <div class="dest-name">Paris</div>
+        <div class="dest-country">🇫🇷 France • Europe</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="europe">
+      <div class="dest-img"><span class="dest-img-emoji">🏛️</span><div class="dest-img-overlay"></div></div>
+      <div class="dest-body">
+        <div class="dest-name">Rome & Italy</div>
+        <div class="dest-country">🇮🇹 Italy • Europe</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="dest-card reveal" data-cat="europe adventure">
+      <div class="dest-img"><span class="dest-img-emoji">🏔️</span><div class="dest-img-overlay"></div></div>
+      <div class="dest-body">
+        <div class="dest-name">Switzerland</div>
+        <div class="dest-country">🇨🇭 Switzerland • Europe</div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="reveal">
+    <div class="section-label">Curated Experiences</div>
+    <h2 class="section-title">Travel Packages</h2>
+    <p class="section-sub">Choose from our best-selling packages — all inclusive, expertly designed, and backed by 15 years of creating unforgettable journeys.</p>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card featured reveal">
+      <div class="pkg-banner">🌴🌊</div>
+      <div class="pkg-featured-badge">⭐ BESTSELLER</div>
+      <div class="pkg-body">
+        <div class="pkg-name">Goa + Maldives Escape</div>
+        <div class="pkg-desc">Start with Goa's vibrant beaches and end in the Maldives' overwater villas. The ultimate Indian Ocean luxury combo.</div>
+        <div class="pkg-includes">
+          <span class="pkg-tag">✈️ Flights</span><span class="pkg-tag">🏨 5★ Hotels</span><span class="pkg-tag">🍽️ Meals</span><span class="pkg-tag">🚌 Transfers</span><span class="pkg-tag">🎯 Activities</span>
+        </div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">🏰🌙</div>
+      <div class="pkg-body">
+        <div class="pkg-name">Dubai & Abu Dhabi Royal</div>
+        <div class="pkg-desc">Towering skyscrapers, gold souks, desert safaris and the UAE's most iconic experiences packed into 6 amazing days.</div>
+        <div class="pkg-includes">
+          <span class="pkg-tag">✈️ Flights</span><span class="pkg-tag">🏨 4★ Hotels</span><span class="pkg-tag">🍽️ Breakfast</span><span class="pkg-tag">🏜️ Desert Safari</span>
+        </div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">🗼🏛️</div>
+      <div class="pkg-body">
+        <div class="pkg-name">European Grand Tour</div>
+        <div class="pkg-desc">Paris, Amsterdam, Rome and Zurich — the continent's four crown jewels in one spectacular 15-day itinerary.</div>
+        <div class="pkg-includes">
+          <span class="pkg-tag">✈️ Flights</span><span class="pkg-tag">🏨 4★ Hotels</span><span class="pkg-tag">🚂 Trains</span><span class="pkg-tag">🎟️ Entry Tickets</span>
+        </div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">🐯🛕</div>
+      <div class="pkg-body">
+        <div class="pkg-name">Golden Triangle India</div>
+        <div class="pkg-desc">Delhi's history, Agra's Taj Mahal, and Jaipur's palaces — India's most iconic circuit in 7 unforgettable days.</div>
+        <div class="pkg-includes">
+          <span class="pkg-tag">🚗 Car + Driver</span><span class="pkg-tag">🏨 Hotels</span><span class="pkg-tag">🍽️ Meals</span><span class="pkg-tag">🎯 Guided Tours</span>
+        </div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">🌸🍜</div>
+      <div class="pkg-body">
+        <div class="pkg-name">Bali + Singapore Combo</div>
+        <div class="pkg-desc">Balinese temples and rice terraces meet Singapore's stunning skyline and Gardens by the Bay. Best of Southeast Asia.</div>
+        <div class="pkg-includes">
+          <span class="pkg-tag">✈️ Flights</span><span class="pkg-tag">🏨 Resort Stay</span><span class="pkg-tag">🍽️ Breakfasts</span><span class="pkg-tag">🎭 Shows</span>
+        </div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">⛵🌊</div>
+      <div class="pkg-body">
+        <div class="pkg-name">Kerala Backwaters Bliss</div>
+        <div class="pkg-desc">Float through emerald waterways on a traditional houseboat, experience Ayurvedic wellness, and discover God's Own Country.</div>
+        <div class="pkg-includes">
+          <span class="pkg-tag">🛥️ Houseboat</span><span class="pkg-tag">🏨 Resorts</span><span class="pkg-tag">🍽️ All Meals</span><span class="pkg-tag">💆 Ayurveda</span>
+        </div>
+        <div class="dest-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+  📩 Contact Us for Customized Package
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="reveal">
+    <div class="section-label">The Vworld Difference</div>
+    <h2 class="section-title">Why 50,000+ Travelers<br>Trust Us</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🏅</div>
+      <div class="why-title">15+ Years of Expertise</div>
+      <div class="why-desc">Serving Vadodara and Gujarat since 2008 with unmatched knowledge of both domestic and international travel.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">💎</div>
+      <div class="why-title">Best Price Guarantee</div>
+      <div class="why-desc">Find it cheaper elsewhere? We match it — plus give you an extra 5% off. Transparent pricing, zero hidden fees.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">24/7 Travel Support</div>
+      <div class="why-desc">Our dedicated team is available round the clock during your trip. Never feel alone, no matter where in the world you are.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">✈️</div>
+      <div class="why-title">Visa Assistance</div>
+      <div class="why-desc">Complete visa documentation support for 50+ countries. We handle the paperwork so you can focus on the excitement.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🌍</div>
+      <div class="why-title">Global Network</div>
+      <div class="why-desc">Partner hotels, local guides and transport in 120+ destinations worldwide — ensuring authentic, high-quality experiences.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🎯</div>
+      <div class="why-title">Tailored Itineraries</div>
+      <div class="why-desc">No cookie-cutter tours. Every trip is designed around your preferences, budget and travel style — completely personalized.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-main">🌍</div>
+      <div class="about-float">
+        <div class="about-float-num">50K+</div>
+        <div class="about-float-label">Happy Travelers</div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Vadodara's Heart,<br>The World's Soul</h2>
+      <p class="section-sub">Founded in 2008 in the cultural city of Vadodara, Vworld Tours & Travels began with a simple dream — to make world-class travel accessible to every family in Gujarat.</p>
+      <br>
+      <p class="section-sub">Today, we are Gujarat's most trusted travel company, with our main office at Vadodara and a network spanning every continent. From Char Dham Yatras to European honeymoons, from corporate retreats to school excursions — we do it all, and we do it with heart.</p>
+      <br>
+      <ul class="about-list">
+        <li>IATA & TAAI certified travel professionals</li>
+        <li>Main office in Vadodara with experienced consultants</li>
+        <li>Specialists in Gujarati family travel & group tours</li>
+        <li>GST registered — 100% transparent billing</li>
+        <li>Partners with 200+ hotels, airlines & ground operators</li>
+      </ul>
+      <div class="about-contact-pill">
+        📍 &nbsp;Near Atladara, Vadodara, Gujarat — 390012
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="reveal">
+    <div class="section-label">What Travelers Say</div>
+    <h2 class="section-title">Real Stories,<br>Real Memories</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Booked our Maldives honeymoon with Vworld and it was absolutely magical. Every detail was perfect — the overwater villa, the transfers, the candlelit dinners. A dream come true!"</div>
+      <div class="testi-author"><div class="testi-avatar">RP</div><div><div class="testi-name">Ravi & Priya Patel</div><div class="testi-loc">Vadodara • Maldives Honeymoon</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Our family of 8 went to Europe. Vworld handled everything — visas, hotels, trains, everything! My parents said it was the best trip of their lives. Will always book with them."</div>
+      <div class="testi-author"><div class="testi-avatar">SK</div><div><div class="testi-name">Sonal Kapoor</div><div class="testi-loc">Vadodara • European Grand Tour</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Organized a corporate trip for 50 employees to Goa. The coordination was flawless, pricing was transparent, and the team was available 24/7. Highly professional service!"</div>
+      <div class="testi-author"><div class="testi-avatar">AM</div><div><div class="testi-name">Ankit Mehta</div><div class="testi-loc">HR Manager • Corporate Group Tour</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Char Dham Yatra arranged beautifully for my parents. Comfortable transportation, good hotels and everything was so well managed. Deep gratitude to the Vworld team!"</div>
+      <div class="testi-author"><div class="testi-avatar">NJ</div><div><div class="testi-name">Neha Joshi</div><div class="testi-loc">Vadodara • Char Dham Yatra</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Best Bali trip planning ever! They recommended places we never knew about, and the itinerary was absolutely perfect. Not a single moment was wasted."</div>
+      <div class="testi-author"><div class="testi-avatar">VD</div><div><div class="testi-name">Vijay & Deepa Shah</div><div class="testi-loc">Anand • Bali Adventure</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Our school trip to Rajasthan was an incredible experience. Kids had a blast, teachers were stress-free. Vworld managed 60 students with such ease. Truly remarkable!"</div>
+      <div class="testi-author"><div class="testi-avatar">MG</div><div><div class="testi-name">Meena Gupta</div><div class="testi-loc">Principal, MK School Vadodara</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Let's Plan Together</div>
+    <h2 class="section-title">Start Your<br>Journey Today</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Main Office</div>
+          <div class="contact-item-val">Atladara, Vadodara<br>Gujarat — 390012</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Call Us</div>
+          <div class="contact-item-val">+91 93134 09679<br>+91 93274 57055</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val">info@vworldtours.com<br>bookings@vworldtours.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div>
+          <div class="contact-item-label">Office Hours</div>
+          <div class="contact-item-val">Mon–Sat: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 4:00 PM</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-item-label">WhatsApp</div>
+          <div class="contact-item-val">+91 93274 57055</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form">
+        <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:24px;">Get a Free Quote</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+          <div class="form-group"><label>Phone / WhatsApp</label><input type="text" placeholder="+91 XXXXX XXXXX"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+          <div class="form-group"><label>No. of Travelers</label><input type="number" placeholder="2" min="1"></div>
+        </div>
+        <div class="form-group">
+          <label>Destination of Interest</label>
+          <select>
+            <option value="">Select destination...</option>
+            <optgroup label="🇮🇳 India">
+              <option>Goa</option><option>Manali</option><option>Rajasthan</option><option>Kerala</option><option>Leh-Ladakh</option><option>Andaman Islands</option><option>Varanasi</option><option>Shimla - Manali</option>
+            </optgroup>
+            <optgroup label="🌏 Asia">
+              <option>Bali, Indonesia</option><option>Dubai, UAE</option><option>Maldives</option><option>Singapore</option><option>Thailand</option><option>Sri Lanka</option><option>Nepal</option>
+            </optgroup>
+            <optgroup label="🌍 Europe">
+              <option>Paris, France</option><option>Rome, Italy</option><option>Switzerland</option><option>Amsterdam</option><option>Greece</option><option>Spain</option>
+            </optgroup>
+            <option>Other (mention below)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Travel Date</label><input type="date"></div>
+          <div class="form-group">
+            <label>Budget Range</label>
+            <select>
+              <option>Under ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>₹1,00,000 – ₹2,00,000</option><option>Above ₹2,00,000</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Message / Requirements</label><textarea placeholder="Tell us about your dream trip — special occasions, interests, accessibility needs…"></textarea></div>
+        <button class="form-submit" onclick="handleSubmit()">Send My Enquiry 🚀</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:16px">
+        <div class="logo-icon">VW</div>
+        <div class="logo-text">
+          <span class="logo-name">Vworld Tours</span>
+          <span class="logo-tagline">& Travels • Est. 2008</span>
+        </div>
+      </div>
+      <p>Vadodara's most trusted travel company — crafting unforgettable journeys across India and the world since 2008. Your adventure starts here.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#">📘</a>
+        <a class="social-btn" href="#">📸</a>
+        <a class="social-btn" href="#">🐦</a>
+        <a class="social-btn" href="#">▶️</a>
+        <a class="social-btn" href="#">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Tour Packages</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tours</h4>
+      <a href="#">Goa Beach Tour</a>
+      <a href="#">Maldives Luxury</a>
+      <a href="#">Dubai City Break</a>
+      <a href="#">Kerala Houseboat</a>
+      <a href="#">Bali Explorer</a>
+      <a href="#">European Grand</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Visa Assistance</a>
+      <a href="#">Honeymoon Packages</a>
+      <a href="#">Corporate Travel</a>
+      <a href="#">Group Tours</a>
+      <a href="#">School Excursions</a>
+      <a href="#">Pilgrimage Tours</a>
+      <a href="#">Travel Insurance</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Vworld Tours & Travels. Made with <span>♥</span> in Vadodara, Gujarat.</p>
+    <p class="gstin">GSTIN: 24XXXXX0000X1ZX &nbsp;|&nbsp; IATA Certified &nbsp;|&nbsp; TAAI Member</p>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => obs.observe(el));
+
+// Destination filter
+function filterDest(cat, btn) {
+  document.querySelectorAll('.dest-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.dest-card').forEach(card => {
+    const cats = card.dataset.cat || '';
+    card.style.display = (cat === 'all' || cats.includes(cat)) ? 'block' : 'none';
+  });
+}
+
+// Smooth scroll to contact
+function scrollContact() {
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Form submit
+function handleSubmit() {
+  alert('🎉 Thank you! Our travel expert from Vadodara will contact you within 2 hours.\n\nFor instant assistance, WhatsApp us at +91 93274 57055');
+}
+
+// Active nav on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
